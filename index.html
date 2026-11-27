@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Solution Consulting Inc. | Landscaping & Environmental Consulting — Ottawa, ON</title>
+    <meta name="description" content="Commercial & residential grounds maintenance, tree & shrub management, and environmental/GIS consulting in Ottawa and Eastern Ontario.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        stonewarm: '#fafaf9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Topographic subtle line pattern for architectural/environmental aesthetic */
+        .topo-bg {
+            background-color: #022c22;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(16, 185, 129, 0.08) 1px, #022c22 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .topo-lines {
+            background-image: repeating-radial-gradient(
+                circle at 85% 20%,
+                transparent 0,
+                transparent 38px,
+                rgba(52, 211, 153, 0.06) 39px,
+                rgba(52, 211, 153, 0.06) 40px
+            );
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-stonewarm text-slate-900 antialiased selection:bg-forest-700 selection:text-white overflow-x-hidden">
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Corporate Logo / Wordmark -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-forest-900 flex items-center justify-center shadow-sm group-hover:bg-forest-800 transition-colors relative overflow-hidden">
+                        <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 leading-none">
+                            LAND SOLUTION
+                        </span>
+                        <span class="text-[11px] font-semibold tracking-widest uppercase text-forest-700 mt-0.5">
+                            Consulting Inc.
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-forest-800 transition-colors" data-i18n="nav_services">Services</a>
+                    <a href="#why-us" class="text-sm font-medium text-slate-600 hover:text-forest-800 transition-colors" data-i18n="nav_about">Why Us</a>
+                    <a href="#segments" class="text-sm font-medium text-slate-600 hover:text-forest-800 transition-colors" data-i18n="nav_capabilities">Client Segments</a>
+                    <a href="#process" class="text-sm font-medium text-slate-600 hover:text-forest-800 transition-colors" data-i18n="nav_process">Process</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-forest-800 transition-colors" data-i18n="nav_contact">Contact</a>
+                </nav>
+
+                <!-- Right Controls: Language Toggle + CTA -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <!-- EN / ES Switcher -->
+                    <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="Language switcher">
+                        <button type="button" id="btn-lang-en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-forest-900 shadow-sm transition-all">
+                            EN
+                        </button>
+                        <button type="button" id="btn-lang-es" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">
+                            ES
+                        </button>
+                    </div>
+
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5" data-i18n="nav_cta">
+                        Request a Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <div class="sm:hidden inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                        <button type="button" id="btn-lang-en-mobile" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-forest-900 shadow-sm">EN</button>
+                        <button type="button" id="btn-lang-es-mobile" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500">ES</button>
+                    </div>
+                    <button id="mobile-menu-toggle" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="menu" id="icon-menu" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1.5 shadow-lg">
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-forest-50 hover:text-forest-900" data-i18n="nav_services">Services</a>
+            <a href="#why-us" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-forest-50 hover:text-forest-900" data-i18n="nav_about">Why Us</a>
+            <a href="#segments" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-forest-50 hover:text-forest-900" data-i18n="nav_capabilities">Client Segments</a>
+            <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-forest-50 hover:text-forest-900" data-i18n="nav_process">Process</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-forest-50 hover:text-forest-900" data-i18n="nav_contact">Contact</a>
+            <div class="pt-3">
+                <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold" data-i18n="nav_cta">
+                    Request a Quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative topo-bg topo-lines text-white py-20 lg:py-28 overflow-hidden">
+        <!-- Ambient Gradient Accents -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-forest-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Copy & Dual CTAs -->
+                <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/90 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
+                        <span data-i18n="hero_badge">Serving Ottawa & Eastern Ontario • Commercial & Residential</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-white" data-i18n="hero_title">
+                        Precision Landscaping, Tree Management & Environmental Consulting
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_subtitle">
+                        Backed by Environmental Engineering and Horticulture expertise, Land Solution Consulting Inc. delivers dependable seasonal property care, safe arboriculture, and GIS-driven environmental planning across Ottawa.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-950/50 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span data-i18n="hero_cta_primary">Request a Commercial / Residential Quote</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-forest-900/80 hover:bg-forest-800 border border-emerald-500/30 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <span data-i18n="hero_cta_secondary">Explore Services</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-emerald-800/50 text-left">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium" data-i18n="hero_trust_1">Ontario Incorporated & Insured</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium" data-i18n="hero_trust_2">GIS & Engineering Rigor</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium" data-i18n="hero_trust_3">Scheduled Seasonal Care</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Architectural / Spatial Property Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-emerald-500/40 to-teal-300/20 rounded-2xl blur-md"></div>
+                        <div class="relative bg-forest-900/95 border border-emerald-700/50 rounded-2xl p-6 shadow-2xl backdrop-blur-sm">
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-emerald-800/70">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300" data-i18n="card_header">Site Assessment & Operations</span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-300 bg-forest-950 px-2.5 py-1 rounded-md border border-emerald-800/60">45.4215° N, 75.6972° W</span>
+                            </div>
+
+                            <!-- Dual Pillar Summary inside Visual Card -->
+                            <div class="space-y-3.5">
+                                <div class="p-4 rounded-xl bg-forest-950/80 border border-emerald-800/60 flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="trees" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n="card_p1_title">Field Operations & Arboriculture</h3>
+                                        <p class="text-xs text-slate-300 mt-1 leading-relaxed" data-i18n="card_p1_desc">Weekly grounds maintenance, sectional tree removal, shrub pruning & seasonal transitions.</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-forest-950/80 border border-emerald-800/60 flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="layers" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n="card_p2_title">Environmental & GIS Advisory</h3>
+                                        <p class="text-xs text-slate-300 mt-1 leading-relaxed" data-i18n="card_p2_desc">Spatial lot mapping, soil & vegetation health audits, and digital completion reporting.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Status Bar -->
+                            <div class="mt-5 pt-4 border-t border-emerald-800/70 flex items-center justify-between text-xs">
+                                <span class="text-slate-300" data-i18n="card_footer_left">Ottawa • Kanata • Nepean • Orleans</span>
+                                <span class="font-semibold text-emerald-400 flex items-center gap-1">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                    <span data-i18n="card_footer_right">WSIB & Liability Covered</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CORE SERVICES GRID (4 STRUCTURED CARDS) -->
+    <section id="services" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-forest-700 font-bold text-xs uppercase tracking-widest" data-i18n="services_eyebrow">Core Capabilities</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight" data-i18n="services_title">
+                    Integrated Grounds Care & Environmental Solutions
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed" data-i18n="services_subtitle">
+                    We bridge hands-on horticultural execution with technical environmental oversight to protect property value, safety, and ecological health year-round.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Service 1 -->
+                <div class="reveal p-8 rounded-2xl bg-stonewarm border border-slate-200/90 hover:border-forest-600/50 hover:shadow-xl hover:shadow-forest-900/5 transition-all group">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-forest-900 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-forest-100 text-forest-800" data-i18n="srv1_tag">Commercial & Residential</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-3" data-i18n="srv1_title">
+                        Commercial & Residential Grounds Maintenance
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5" data-i18n="srv1_desc">
+                        Consistent, scheduled property upkeep across Ottawa. We maintain clean, healthy turf and manicured beds for corporate campuses, multi-unit residential complexes, and private estates.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv1_b1">Precision lawn mowing, edging & turf fertilization</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv1_b2">Garden bed cultivation, mulching & weed management</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv1_b3">Routine site inspections with photo verification</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal p-8 rounded-2xl bg-stonewarm border border-slate-200/90 hover:border-forest-600/50 hover:shadow-xl hover:shadow-forest-900/5 transition-all group">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-forest-900 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i data-lucide="axe" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-forest-100 text-forest-800" data-i18n="srv2_tag">Arboriculture & Clearing</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-3" data-i18n="srv2_title">
+                        Tree Removal & Shrub Management
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5" data-i18n="srv2_desc">
+                        Safe, controlled tree and shrub care tailored to tight urban lots and expansive rural properties. Conducted with strict adherence to Ontario safety standards and municipal bylaws.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv2_b1">Safe sectional tree dismantling & hazardous limb removal</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv2_b2">Structural pruning, hedge shaping & shrub removal</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv2_b3">Overgrown brush clearing & complete debris haul-away</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal p-8 rounded-2xl bg-stonewarm border border-slate-200/90 hover:border-forest-600/50 hover:shadow-xl hover:shadow-forest-900/5 transition-all group">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-forest-900 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i data-lucide="map" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-forest-900" data-i18n="srv3_tag">Engineering & Spatial Tech</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-3" data-i18n="srv3_title">
+                        Environmental & GIS Consulting
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5" data-i18n="srv3_desc">
+                        Scientific land analysis and geospatial documentation for property developers, institutions, and land stewards seeking sustainable management and regulatory clarity.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv3_b1">Spatial mapping, GIS property registration & asset inventories</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv3_b2">Environmental site assessments, soil health & drainage audits</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv3_b3">Sustainability planning & carbon / MRV advisory</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="reveal p-8 rounded-2xl bg-stonewarm border border-slate-200/90 hover:border-forest-600/50 hover:shadow-xl hover:shadow-forest-900/5 transition-all group">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-forest-900 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i data-lucide="sun-snow" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-forest-100 text-forest-800" data-i18n="srv4_tag">Four-Season Readiness</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-3" data-i18n="srv4_title">
+                        Seasonal & Property Readiness
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5" data-i18n="srv4_desc">
+                        Ottawa's climate demands proactive seasonal transitions. We prepare your grounds to thrive through harsh winters, spring thaws, and summer heatwaves.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv4_b1">Comprehensive spring dethatching & fall leaf/debris cleanups</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv4_b2">Core aeration, overseeding & turf rejuvenation</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                            <span data-i18n="srv4_b3">Rapid storm damage cleanup & winterization prep</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY LAND SOLUTION CONSULTING (DIFFERENTIATORS) -->
+    <section id="why-us" class="py-20 lg:py-28 bg-stonewarm border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="text-forest-700 font-bold text-xs uppercase tracking-widest" data-i18n="why_eyebrow">The Land Solution Standard</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight" data-i18n="why_title">
+                        Where Environmental Engineering Meets Field Reliability
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed" data-i18n="why_desc">
+                        Unlike conventional lawn crews, Land Solution Consulting Inc. combines formal training in Environmental Engineering and Horticulture with structured corporate accountability. Every site is treated as a living asset.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#contact" class="inline-flex items-center gap-2 text-forest-800 font-bold text-sm hover:text-forest-600 transition-colors">
+                            <span data-i18n="why_link">Schedule an on-site consultation in Ottawa</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Pillar 1 -->
+                    <div class="reveal bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center mb-4">
+                            <i data-lucide="microscope" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-lg mb-2" data-i18n="diff1_title">Engineering Precision</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="diff1_desc">
+                            Decisions guided by soil science, hydrology, and environmental engineering principles—preventing erosion, drainage failures, and costly rework.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="reveal bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center mb-4">
+                            <i data-lucide="flower-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-lg mb-2" data-i18n="diff2_title">Horticultural Expertise</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="diff2_desc">
+                            Species-specific pruning, native Ontario plant selection, and sustainable turf programs designed for Eastern Ontario's hardiness zones.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="reveal bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center mb-4">
+                            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-lg mb-2" data-i18n="diff3_title">Ontario Corporate Compliance</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="diff3_desc">
+                            Fully incorporated in Ontario with commercial general liability insurance, WSIB coverage, and strict adherence to City of Ottawa tree & noise bylaws.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="reveal bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center mb-4">
+                            <i data-lucide="radar" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-lg mb-2" data-i18n="diff4_title">GIS & Photo Reporting</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="diff4_desc">
+                            Property managers receive digital completion logs, timestamped photos, and spatial asset maps for complete transparency and audit readiness.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CLIENT SEGMENTS & 3-STEP ENGAGEMENT PROCESS -->
+    <section id="segments" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Part A: Client Segments -->
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="text-forest-700 font-bold text-xs uppercase tracking-widest" data-i18n="seg_eyebrow">Tailored Workflows</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight" data-i18n="seg_title">
+                    Built for Commercial Portfolios & Discerning Homeowners
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">
+                <!-- Commercial / Institutional Card -->
+                <div class="reveal rounded-2xl bg-forest-950 text-white p-8 sm:p-10 relative overflow-hidden shadow-xl">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="seg1_badge">Commercial & Institutional</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3" data-i18n="seg1_title">
+                        Property Managers, Condo Boards & Developers
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="seg1_desc">
+                        Multi-site accountability with predictable seasonal contracts, priority storm response, GIS asset mapping, and documented proof of service for stakeholders.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-200 mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span data-i18n="seg1_li1">Dedicated account lead & scheduled service windows</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span data-i18n="seg1_li2">Digital photo completion reports & site hazard logs</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span data-i18n="seg1_li3">Environmental & tree inventory consulting for site plans</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" onclick="preselectClientType('Commercial / Institutional')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-sm transition-colors">
+                        <span data-i18n="seg1_cta">Request Commercial Proposal</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Residential Homeowners Card -->
+                <div class="reveal rounded-2xl bg-stonewarm border border-slate-200 p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-100 text-forest-800 text-xs font-bold uppercase tracking-wider mb-5">
+                            <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="seg2_badge">Residential Estates & Homes</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 mb-3" data-i18n="seg2_title">
+                            Ottawa Homeowners & Rural Acreages
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6" data-i18n="seg2_desc">
+                            Respectful, detail-oriented care for your home's outdoor living spaces—from weekly lawn maintenance and garden bed detailing to safe tree removal and lot clearing.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                                <span data-i18n="seg2_li1">Reliable weekly/bi-weekly turf & garden maintenance</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                                <span data-i18n="seg2_li2">Clean, low-impact tree & shrub dismantling near structures</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-forest-700 shrink-0"></i>
+                                <span data-i18n="seg2_li3">Spring/fall cleanups, aeration, overseeding & soil improvement</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="#contact" onclick="preselectClientType('Residential Homeowner')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-colors">
+                            <span data-i18n="seg2_cta">Get a Residential Estimate</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B: 3-Step Engagement Process -->
+            <div id="process" class="pt-8 border-t border-slate-200/80 reveal">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-forest-700 font-bold text-xs uppercase tracking-widest" data-i18n="proc_eyebrow">How We Work</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2" data-i18n="proc_title">
+                        Clear 3-Step Engagement Process
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative p-7 rounded-2xl bg-stonewarm border border-slate-200/80">
+                        <div class="w-11 h-11 rounded-xl bg-forest-900 text-white font-display font-extrabold text-base flex items-center justify-center mb-5">
+                            01
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="step1_title">
+                            Site Assessment & Mapping
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1_desc">
+                            We walk your Ottawa property—or review spatial GIS lot boundaries—to evaluate turf condition, tree hazards, access points, and environmental factors.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative p-7 rounded-2xl bg-stonewarm border border-slate-200/80">
+                        <div class="w-11 h-11 rounded-xl bg-forest-900 text-white font-display font-extrabold text-base flex items-center justify-center mb-5">
+                            02
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="step2_title">
+                            Tailored Scope & Proposal
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2_desc">
+                            You receive a transparent, itemized proposal detailing service frequency, horticultural specifications, safety protocols, and clear seasonal pricing.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative p-7 rounded-2xl bg-stonewarm border border-slate-200/80">
+                        <div class="w-11 h-11 rounded-xl bg-forest-900 text-white font-display font-extrabold text-base flex items-center justify-center mb-5">
+                            03
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="step3_title">
+                            Reliable Execution & Reporting
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3_desc">
+                            Our uniformed crew executes on schedule with commercial-grade equipment, followed by photo verification and ongoing seasonal recommendations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE QUOTE REQUEST / CONTACT SECTION -->
+    <section id="contact" class="py-20 lg:py-28 bg-stonewarm border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Left Column: Ottawa Service Area & Direct Contact -->
+                    <div class="lg:col-span-5 topo-bg text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider" data-i18n="contact_badge">
+                                Request an Estimate
+                            </span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight" data-i18n="contact_title">
+                                Let’s Discuss Your Property in Ottawa
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+                                Complete the quote estimator with your property details. Our team reviews every inquiry and responds within one business day with next steps or a site visit time.
+                            </p>
+
+                            <!-- Service Area Coverage Box -->
+                            <div class="p-4 rounded-2xl bg-forest-900/90 border border-emerald-700/50 space-y-2.5">
+                                <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                                    <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                                    <span data-i18n="contact_area_title">Primary Service Region</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="contact_area_list">
+                                    Ottawa Central, Kanata, Nepean, Orleans, Barrhaven, Stittsville, Manotick & surrounding Eastern Ontario communities.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-10 text-sm text-slate-300 border-t border-emerald-800/60 mt-10">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="building" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span>Land Solution Consulting Inc. — Ottawa, ON</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span>info@landsolutionconsulting.ca</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="clock" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span data-i18n="contact_hours">Mon – Sat: 7:00 AM – 6:00 PM EST</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Quote Estimator Form -->
+                    <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12">
+                        <form id="quote-form" novalidate class="space-y-5">
+                            
+                            <!-- Property Type & Service Needed -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="property-type" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_prop_label">
+                                        Property Type *
+                                    </label>
+                                    <select id="property-type" name="propertyType" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                        <option value="Commercial / Institutional" data-i18n="opt_comm">Commercial / Institutional</option>
+                                        <option value="Residential Homeowner" data-i18n="opt_res">Residential Homeowner</option>
+                                        <option value="Condo / Multi-Unit" data-i18n="opt_condo">Condo / Multi-Unit Complex</option>
+                                        <option value="Rural / Development Land" data-i18n="opt_rural">Rural / Development Land</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="service-needed" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_srv_label">
+                                        Primary Service Needed *
+                                    </label>
+                                    <select id="service-needed" name="serviceNeeded" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                        <option value="Grounds Maintenance" data-i18n="opt_srv1">Grounds Maintenance (Lawn & Garden)</option>
+                                        <option value="Tree & Shrub Care" data-i18n="opt_srv2">Tree Removal & Shrub Management</option>
+                                        <option value="Environmental & GIS Consulting" data-i18n="opt_srv3">Environmental & GIS Consulting</option>
+                                        <option value="Seasonal Cleanup & Readiness" data-i18n="opt_srv4">Seasonal Cleanup & Readiness</option>
+                                        <option value="Multi-Service Package" data-i18n="opt_srv5">Multi-Service Annual Package</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Lot Size & Neighbourhood -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="lot-size" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_lot_label">
+                                        Approximate Lot / Site Size
+                                    </label>
+                                    <select id="lot-size" name="lotSize" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                        <option value="Standard Urban Lot (< 0.25 acre)" data-i18n="opt_lot1">Standard Urban Lot (&lt; 0.25 acre)</option>
+                                        <option value="Large Residential (0.25 – 1 acre)" data-i18n="opt_lot2">Large Residential (0.25 – 1 acre)</option>
+                                        <option value="Commercial / Acreage (1 – 5 acres)" data-i18n="opt_lot3">Commercial / Acreage (1 – 5 acres)</option>
+                                        <option value="Large Campus / Multi-Site (5+ acres)" data-i18n="opt_lot4">Large Campus / Multi-Site (5+ acres)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="location" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_loc_label">
+                                        Ottawa Area / Postal Code *
+                                    </label>
+                                    <input type="text" id="location" name="location" placeholder="e.g. Kanata, Nepean, K2P..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                    <p id="err-location" class="hidden text-xs text-rose-600 mt-1" data-i18n="err_loc">Please enter your Ottawa neighbourhood or postal code.</p>
+                                </div>
+                            </div>
+
+                            <!-- Full Name & Email -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_name_label">
+                                        Full Name / Organization *
+                                    </label>
+                                    <input type="text" id="full-name" name="fullName" placeholder="Jane Doe / Acme Properties" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                    <p id="err-name" class="hidden text-xs text-rose-600 mt-1" data-i18n="err_name">Please enter your name or company.</p>
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_email_label">
+                                        Email Address *
+                                    </label>
+                                    <input type="email" id="email" name="email" placeholder="name@company.ca" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                    <p id="err-email" class="hidden text-xs text-rose-600 mt-1" data-i18n="err_email">Please enter a valid email address.</p>
+                                </div>
+                            </div>
+
+                            <!-- Phone & Project Notes -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div class="sm:col-span-1">
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_phone_label">
+                                        Phone (Optional)
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" placeholder="(613) 555-0199" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="form_notes_label">
+                                        Project Details / Timeline
+                                    </label>
+                                    <input type="text" id="notes" name="notes" placeholder="Describe tree work, maintenance frequency, or GIS needs..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition-all">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-forest-900/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <span data-i18n="form_submit">Submit Quote Request</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Instant Confirmation State -->
+                        <div id="quote-confirmation" class="hidden py-8 text-center space-y-5">
+                            <div class="w-16 h-16 rounded-2xl bg-forest-100 text-forest-800 flex items-center justify-center mx-auto">
+                                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-extrabold text-slate-900" data-i18n="conf_title">
+                                Quote Request Received
+                            </h3>
+                            <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed" data-i18n="conf_desc">
+                                Thank you for contacting <strong>Land Solution Consulting Inc.</strong> We have logged your property assessment request and will respond within 1 business day.
+                            </p>
+                            <div id="conf-summary" class="max-w-md mx-auto text-left bg-stonewarm border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+                            <button type="button" id="btn-new-quote" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors" data-i18n="conf_reset">
+                                Submit Another Inquiry
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-forest-950 text-slate-400 border-t border-emerald-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-emerald-900/60">
+                
+                <!-- Corporate Brand -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-base text-white tracking-tight block leading-none">LAND SOLUTION</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">Consulting Inc.</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 max-w-sm leading-relaxed" data-i18n="footer_tagline">
+                        Integrated landscaping maintenance, arboriculture, and environmental/GIS consulting proudly serving Ottawa, Ontario, Canada.
+                    </p>
+                    <p class="text-xs text-emerald-400/90 font-medium">
+                        Ottawa, Ontario, Canada • Incorporated in Ontario
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="footer_links_title">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-emerald-300 transition-colors" data-i18n="nav_services">Services</a></li>
+                        <li><a href="#why-us" class="hover:text-emerald-300 transition-colors" data-i18n="nav_about">Why Us</a></li>
+                        <li><a href="#segments" class="hover:text-emerald-300 transition-colors" data-i18n="nav_capabilities">Client Segments</a></li>
+                        <li><a href="#process" class="hover:text-emerald-300 transition-colors" data-i18n="nav_process">Process</a></li>
+                        <li><a href="#contact" class="hover:text-emerald-300 transition-colors" data-i18n="nav_cta">Request a Quote</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service Areas -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="footer_areas_title">Ottawa Service Areas</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm text-slate-300">
+                        <span>• Ottawa Central</span>
+                        <span>• Kanata</span>
+                        <span>• Nepean</span>
+                        <span>• Orleans</span>
+                        <span>• Barrhaven</span>
+                        <span>• Stittsville</span>
+                        <span>• Manotick</span>
+                        <span>• Eastern Ontario</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© 2026 Land Solution Consulting Inc. All rights reserved.</p>
+                <p data-i18n="footer_bottom_note">Environmental Engineering • Horticulture • Spatial GIS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE LOGIC & BILINGUAL DICTIONARY (EN / ES) -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Bilingual Translations Dictionary
+        const translations = {
+            en: {
+                nav_services: "Services",
+                nav_about: "Why Us",
+                nav_capabilities: "Client Segments",
+                nav_process: "Process",
+                nav_contact: "Contact",
+                nav_cta: "Request a Quote",
+
+                hero_badge: "Serving Ottawa & Eastern Ontario • Commercial & Residential",
+                hero_title: "Precision Landscaping, Tree Management & Environmental Consulting",
+                hero_subtitle: "Backed by Environmental Engineering and Horticulture expertise, Land Solution Consulting Inc. delivers dependable seasonal property care, safe arboriculture, and GIS-driven environmental planning across Ottawa.",
+                hero_cta_primary: "Request a Commercial / Residential Quote",
+                hero_cta_secondary: "Explore Services",
+                hero_trust_1: "Ontario Incorporated & Insured",
+                hero_trust_2: "GIS & Engineering Rigor",
+                hero_trust_3: "Scheduled Seasonal Care",
+
+                card_header: "Site Assessment & Operations",
+                card_p1_title: "Field Operations & Arboriculture",
+                card_p1_desc: "Weekly grounds maintenance, sectional tree removal, shrub pruning & seasonal transitions.",
+                card_p2_title: "Environmental & GIS Advisory",
+                card_p2_desc: "Spatial lot mapping, soil & vegetation health audits, and digital completion reporting.",
+                card_footer_left: "Ottawa • Kanata • Nepean • Orleans",
+                card_footer_right: "WSIB & Liability Covered",
+
+                services_eyebrow: "Core Capabilities",
+                services_title: "Integrated Grounds Care & Environmental Solutions",
+                services_subtitle: "We bridge hands-on horticultural execution with technical environmental oversight to protect property value, safety, and ecological health year-round.",
+
+                srv1_tag: "Commercial & Residential",
+                srv1_title: "Commercial & Residential Grounds Maintenance",
+                srv1_desc: "Consistent, scheduled property upkeep across Ottawa. We maintain clean, healthy turf and manicured beds for corporate campuses, multi-unit residential complexes, and private estates.",
+                srv1_b1: "Precision lawn mowing, edging & turf fertilization",
+                srv1_b2: "Garden bed cultivation, mulching & weed management",
+                srv1_b3: "Routine site inspections with photo verification",
+
+                srv2_tag: "Arboriculture & Clearing",
+                srv2_title: "Tree Removal & Shrub Management",
+                srv2_desc: "Safe, controlled tree and shrub care tailored to tight urban lots and expansive rural properties. Conducted with strict adherence to Ontario safety standards and municipal bylaws.",
+                srv2_b1: "Safe sectional tree dismantling & hazardous limb removal",
+                srv2_b2: "Structural pruning, hedge shaping & shrub removal",
+                srv2_b3: "Overgrown brush clearing & complete debris haul-away",
+
+                srv3_tag: "Engineering & Spatial Tech",
+                srv3_title: "Environmental & GIS Consulting",
+                srv3_desc: "Scientific land analysis and geospatial documentation for property developers, institutions, and land stewards seeking sustainable management and regulatory clarity.",
+                srv3_b1: "Spatial mapping, GIS property registration & asset inventories",
+                srv3_b2: "Environmental site assessments, soil health & drainage audits",
+                srv3_b3: "Sustainability planning & carbon / MRV advisory",
+
+                srv4_tag: "Four-Season Readiness",
+                srv4_title: "Seasonal & Property Readiness",
+                srv4_desc: "Ottawa's climate demands proactive seasonal transitions. We prepare your grounds to thrive through harsh winters, spring thaws, and summer heatwaves.",
+                srv4_b1: "Comprehensive spring dethatching & fall leaf/debris cleanups",
+                srv4_b2: "Core aeration, overseeding & turf rejuvenation",
+                srv4_b3: "Rapid storm damage cleanup & winterization prep",
+
+                why_eyebrow: "The Land Solution Standard",
+                why_title: "Where Environmental Engineering Meets Field Reliability",
+                why_desc: "Unlike conventional lawn crews, Land Solution Consulting Inc. combines formal training in Environmental Engineering and Horticulture with structured corporate accountability. Every site is treated as a living asset.",
+                why_link: "Schedule an on-site consultation in Ottawa",
+
+                diff1_title: "Engineering Precision",
+                diff1_desc: "Decisions guided by soil science, hydrology, and environmental engineering principles—preventing erosion, drainage failures, and costly rework.",
+                diff2_title: "Horticultural Expertise",
+                diff2_desc: "Species-specific pruning, native Ontario plant selection, and sustainable turf programs designed for Eastern Ontario's hardiness zones.",
+                diff3_title: "Ontario Corporate Compliance",
+                diff3_desc: "Fully incorporated in Ontario with commercial general liability insurance, WSIB coverage, and strict adherence to City of Ottawa tree & noise bylaws.",
+                diff4_title: "GIS & Photo Reporting",
+                diff4_desc: "Property managers receive digital completion logs, timestamped photos, and spatial asset maps for complete transparency and audit readiness.",
+
+                seg_eyebrow: "Tailored Workflows",
+                seg_title: "Built for Commercial Portfolios & Discerning Homeowners",
+
+                seg1_badge: "Commercial & Institutional",
+                seg1_title: "Property Managers, Condo Boards & Developers",
+                seg1_desc: "Multi-site accountability with predictable seasonal contracts, priority storm response, GIS asset mapping, and documented proof of service for stakeholders.",
+                seg1_li1: "Dedicated account lead & scheduled service windows",
+                seg1_li2: "Digital photo completion reports & site hazard logs",
+                seg1_li3: "Environmental & tree inventory consulting for site plans",
+                seg1_cta: "Request Commercial Proposal",
+
+                seg2_badge: "Residential Estates & Homes",
+                seg2_title: "Ottawa Homeowners & Rural Acreages",
+                seg2_desc: "Respectful, detail-oriented care for your home's outdoor living spaces—from weekly lawn maintenance and garden bed detailing to safe tree removal and lot clearing.",
+                seg2_li1: "Reliable weekly/bi-weekly turf & garden maintenance",
+                seg2_li2: "Clean, low-impact tree & shrub dismantling near structures",
+                seg2_li3: "Spring/fall cleanups, aeration, overseeding & soil improvement",
+                seg2_cta: "Get a Residential Estimate",
+
+                proc_eyebrow: "How We Work",
+                proc_title: "Clear 3-Step Engagement Process",
+                step1_title: "Site Assessment & Mapping",
+                step1_desc: "We walk your Ottawa property—or review spatial GIS lot boundaries—to evaluate turf condition, tree hazards, access points, and environmental factors.",
+                step2_title: "Tailored Scope & Proposal",
+                step2_desc: "You receive a transparent, itemized proposal detailing service frequency, horticultural specifications, safety protocols, and clear seasonal pricing.",
+                step3_title: "Reliable Execution & Reporting",
+                step3_desc: "Our uniformed crew executes on schedule with commercial-grade equipment, followed by photo verification and ongoing seasonal recommendations.",
+
+                contact_badge: "Request an Estimate",
+                contact_title: "Let’s Discuss Your Property in Ottawa",
+                contact_desc: "Complete the quote estimator with your property details. Our team reviews every inquiry and responds within one business day with next steps or a site visit time.",
+                contact_area_title: "Primary Service Region",
+                contact_area_list: "Ottawa Central, Kanata, Nepean, Orleans, Barrhaven, Stittsville, Manotick & surrounding Eastern Ontario communities.",
+                contact_hours: "Mon – Sat: 7:00 AM – 6:00 PM EST",
+
+                form_prop_label: "Property Type *",
+                opt_comm: "Commercial / Institutional",
+                opt_res: "Residential Homeowner",
+                opt_condo: "Condo / Multi-Unit Complex",
+                opt_rural: "Rural / Development Land",
+
+                form_srv_label: "Primary Service Needed *",
+                opt_srv1: "Grounds Maintenance (Lawn & Garden)",
+                opt_srv2: "Tree Removal & Shrub Management",
+                opt_srv3: "Environmental & GIS Consulting",
+                opt_srv4: "Seasonal Cleanup & Readiness",
+                opt_srv5: "Multi-Service Annual Package",
+
+                form_lot_label: "Approximate Lot / Site Size",
+                opt_lot1: "Standard Urban Lot (< 0.25 acre)",
+                opt_lot2: "Large Residential (0.25 – 1 acre)",
+                opt_lot3: "Commercial / Acreage (1 – 5 acres)",
+                opt_lot4: "Large Campus / Multi-Site (5+ acres)",
+
+                form_loc_label: "Ottawa Area / Postal Code *",
+                form_name_label: "Full Name / Organization *",
+                form_email_label: "Email Address *",
+                form_phone_label: "Phone (Optional)",
+                form_notes_label: "Project Details / Timeline",
+                form_submit: "Submit Quote Request",
+
+                err_loc: "Please enter your Ottawa neighbourhood or postal code.",
+                err_name: "Please enter your name or company.",
+                err_email: "Please enter a valid email address.",
+
+                conf_title: "Quote Request Received",
+                conf_desc: "Thank you for contacting <strong>Land Solution Consulting Inc.</strong> We have logged your property assessment request and will respond within 1 business day.",
+                conf_reset: "Submit Another Inquiry",
+
+                footer_tagline: "Integrated landscaping maintenance, arboriculture, and environmental/GIS consulting proudly serving Ottawa, Ontario, Canada.",
+                footer_links_title: "Navigation",
+                footer_areas_title: "Ottawa Service Areas",
+                footer_bottom_note: "Environmental Engineering • Horticulture • Spatial GIS"
+            },
+            es: {
+                nav_services: "Servicios",
+                nav_about: "Nosotros",
+                nav_capabilities: "Clientes",
+                nav_process: "Proceso",
+                nav_contact: "Contacto",
+                nav_cta: "Solicitar Cotización",
+
+                hero_badge: "Servicio en Ottawa y el Este de Ontario • Comercial y Residencial",
+                hero_title: "Paisajismo de Precisión, Manejo de Árboles y Consultoría Ambiental",
+                hero_subtitle: "Respaldados por formación en Ingeniería Ambiental y Horticultura, en Land Solution Consulting Inc. brindamos mantenimiento confiable de propiedades, arboricultura segura y planificación ambiental con GIS en Ottawa.",
+                hero_cta_primary: "Solicitar Cotización Comercial / Residencial",
+                hero_cta_secondary: "Explorar Servicios",
+                hero_trust_1: "Empresa Incorporada y Asegurada en Ontario",
+                hero_trust_2: "Rigor en Ingeniería y GIS",
+                hero_trust_3: "Mantenimiento Estacional Programado",
+
+                card_header: "Evaluación de Sitio y Operaciones",
+                card_p1_title: "Operaciones de Campo y Arboricultura",
+                card_p1_desc: "Mantenimiento semanal de áreas verdes, tala seccional de árboles, poda de arbustos y transiciones de temporada.",
+                card_p2_title: "Asesoría Ambiental y GIS",
+                card_p2_desc: "Mapeo espacial de terrenos, auditorías de salud del suelo y vegetación, y reportes digitales de cumplimiento.",
+                card_footer_left: "Ottawa • Kanata • Nepean • Orleans",
+                card_footer_right: "Cobertura WSIB y Responsabilidad Civil",
+
+                services_eyebrow: "Capacidades Principales",
+                services_title: "Mantenimiento Integral de Terrenos y Soluciones Ambientales",
+                services_subtitle: "Integramos la ejecución hortícola en campo con supervisión técnica ambiental para proteger el valor, la seguridad y la salud ecológica de su propiedad todo el año.",
+
+                srv1_tag: "Comercial y Residencial",
+                srv1_title: "Mantenimiento de Áreas Verdes Comerciales y Residenciales",
+                srv1_desc: "Cuidado programado y constante en toda el área de Ottawa. Mantenemos céspedes sanos y jardines impecables para campus corporativos, condominios y residencias.",
+                srv1_b1: "Corte de césped de precisión, perfilado y fertilización",
+                srv1_b2: "Mantenimiento de jardines, acolchado (mulching) y control de malezas",
+                srv1_b3: "Inspecciones periódicas con verificación fotográfica",
+
+                srv2_tag: "Arboricultura y Despeje",
+                srv2_title: "Remoción de Árboles y Manejo de Arbustos",
+                srv2_desc: "Manejo seguro y controlado de árboles y arbustos adaptado a lotes urbanos estrechos y propiedades rurales, cumpliendo estrictamente las normas de seguridad y ordenanzas de Ottawa.",
+                srv2_b1: "Desmontaje seccional seguro de árboles y ramas de riesgo",
+                srv2_b2: "Poda estructural, perfilado de setos y extracción de arbustos",
+                srv2_b3: "Limpieza de maleza densa y retiro completo de residuos vegetales",
+
+                srv3_tag: "Ingeniería y Tecnología Espacial",
+                srv3_title: "Consultoría Ambiental y GIS",
+                srv3_desc: "Análisis científico del terreno y documentación geoespacial para desarrolladores, instituciones y administradores que buscan gestión sostenible y claridad regulatoria.",
+                srv3_b1: "Mapeo espacial, registro catastral GIS e inventario de activos",
+                srv3_b2: "Evaluaciones ambientales de sitio, salud de suelos y drenaje",
+                srv3_b3: "Planificación de sostenibilidad y asesoría en carbono / MRV",
+
+                srv4_tag: "Preparación Cuatro Estaciones",
+                srv4_title: "Preparación Estacional de Propiedades",
+                srv4_desc: "El clima de Ottawa exige transiciones estacionales proactivas. Preparamos sus terrenos para resistir inviernos rigurosos, deshielos de primavera y veranos intensos.",
+                srv4_b1: "Limpieza profunda de primavera y recolección de hojas en otoño",
+                srv4_b2: "Aireación mecánica, resiembra y rejuvenecimiento de césped",
+                srv4_b3: "Limpieza rápida tras tormentas y preparación invernal",
+
+                why_eyebrow: "El Estándar Land Solution",
+                why_title: "Donde la Ingeniería Ambiental se Une a la Confiabilidad en Campo",
+                why_desc: "A diferencia de cuadrillas convencionales, Land Solution Consulting Inc. combina formación en Ingeniería Ambiental y Horticultura con responsabilidad corporativa estructurada.",
+                why_link: "Agendar una evaluación en sitio en Ottawa",
+
+                diff1_title: "Precisión de Ingeniería",
+                diff1_desc: "Decisiones guiadas por ciencia del suelo, hidrología e ingeniería ambiental, evitando erosión, problemas de drenaje y costos innecesarios.",
+                diff2_title: "Experiencia Hortícola",
+                diff2_desc: "Podas técnicas según especie, selección de flora nativa de Ontario y programas sustentables adaptados a las zonas climáticas locales.",
+                diff3_title: "Cumplimiento Corporativo en Ontario",
+                diff3_desc: "Empresa incorporada en Ontario con seguro de responsabilidad civil comercial, cobertura WSIB y cumplimiento de ordenanzas municipales de Ottawa.",
+                diff4_title: "Reportes GIS y Fotográficos",
+                diff4_desc: "Los administradores reciben bitácoras digitales, fotografías con fecha y hora, y mapas espaciales de activos para total transparencia.",
+
+                seg_eyebrow: "Flujos de Trabajo a Medida",
+                seg_title: "Diseñado para Portafolios Comerciales y Propietarios Exigentes",
+
+                seg1_badge: "Comercial e Institucional",
+                seg1_title: "Administradores de Propiedades, Condominios y Desarrolladores",
+                seg1_desc: "Gestión multisitio con contratos estacionales predecibles, respuesta prioritaria ante tormentas, mapeo GIS y evidencia documentada del servicio.",
+                seg1_li1: "Líder de cuenta dedicado y ventanas de servicio programadas",
+                seg1_li2: "Reportes fotográficos digitales y registro de riesgos en sitio",
+                seg1_li3: "Consultoría ambiental e inventario arbóreo para proyectos",
+                seg1_cta: "Solicitar Propuesta Comercial",
+
+                seg2_badge: "Residencias y Fincas",
+                seg2_title: "Propietarios de Viviendas y Parcelas en Ottawa",
+                seg2_desc: "Cuidado respetuoso y detallista para los espacios exteriores de su hogar: desde mantenimiento semanal de jardines hasta tala segura de árboles y limpieza de lotes.",
+                seg2_li1: "Mantenimiento semanal o quincenal confiable de césped y jardín",
+                seg2_li2: "Remoción limpia y de bajo impacto de árboles cerca de estructuras",
+                seg2_li3: "Limpiezas de primavera/otoño, aireación, resiembra y mejora de suelos",
+                seg2_cta: "Obtener Estimado Residencial",
+
+                proc_eyebrow: "Cómo Trabajamos",
+                proc_title: "Proceso Claro en 3 Pasos",
+                step1_title: "Evaluación y Mapeo del Sitio",
+                step1_desc: "Inspeccionamos su propiedad en Ottawa —o revisamos límites espaciales GIS— para evaluar el estado del césped, riesgos arbóreos y accesos.",
+                step2_title: "Propuesta y Alcance a Medida",
+                step2_desc: "Recibe una cotización detallada y transparente con frecuencia de servicio, especificaciones técnicas, protocolos de seguridad y precios claros.",
+                step3_title: "Ejecución Confiable y Reporte",
+                step3_desc: "Nuestro equipo ejecuta puntualmente con maquinaria comercial, entregando verificación fotográfica y recomendaciones estacionales.",
+
+                contact_badge: "Solicite su Cotización",
+                contact_title: "Hablemos sobre su Propiedad en Ottawa",
+                contact_desc: "Complete el formulario con los detalles de su terreno. Nuestro equipo revisa cada solicitud y responde en menos de 1 día hábil.",
+                contact_area_title: "Región Principal de Cobertura",
+                contact_area_list: "Ottawa Central, Kanata, Nepean, Orleans, Barrhaven, Stittsville, Manotick y comunidades cercanas del Este de Ontario.",
+                contact_hours: "Lun – Sáb: 7:00 AM – 6:00 PM EST",
+
+                form_prop_label: "Tipo de Propiedad *",
+                opt_comm: "Comercial / Institucional",
+                opt_res: "Propietario Residencial",
+                opt_condo: "Condominio / Complejo Multifamiliar",
+                opt_rural: "Terreno Rural / Desarrollo",
+
+                form_srv_label: "Servicio Principal Requerido *",
+                opt_srv1: "Mantenimiento de Áreas Verdes (Césped y Jardín)",
+                opt_srv2: "Remoción de Árboles y Manejo de Arbustos",
+                opt_srv3: "Consultoría Ambiental y GIS",
+                opt_srv4: "Limpieza y Preparación Estacional",
+                opt_srv5: "Paquete Anual Multiservicio",
+
+                form_lot_label: "Tamaño Aproximado del Terreno",
+                opt_lot1: "Lote Urbano Estándar (< 0.25 acre)",
+                opt_lot2: "Residencial Amplio (0.25 – 1 acre)",
+                opt_lot3: "Comercial / Parcela (1 – 5 acres)",
+                opt_lot4: "Campus Grande / Multisitio (5+ acres)",
+
+                form_loc_label: "Sector de Ottawa / Código Postal *",
+                form_name_label: "Nombre Completo / Organización *",
+                form_email_label: "Correo Electrónico *",
+                form_phone_label: "Teléfono (Opcional)",
+                form_notes_label: "Detalles del Proyecto / Plazos",
+                form_submit: "Enviar Solicitud de Cotización",
+
+                err_loc: "Por favor ingrese su sector de Ottawa o código postal.",
+                err_name: "Por favor ingrese su nombre o empresa.",
+                err_email: "Por favor ingrese un correo electrónico válido.",
+
+                conf_title: "Solicitud de Cotización Recibida",
+                conf_desc: "Gracias por contactar a <strong>Land Solution Consulting Inc.</strong> Hemos registrado su solicitud y le responderemos dentro de 1 día hábil.",
+                conf_reset: "Enviar Otra Consulta",
+
+                footer_tagline: "Mantenimiento integral de paisajismo, arboricultura y consultoría ambiental/GIS al servicio de Ottawa, Ontario, Canadá.",
+                footer_links_title: "Navegación",
+                footer_areas_title: "Áreas de Servicio en Ottawa",
+                footer_bottom_note: "Ingeniería Ambiental • Horticultura • GIS Espacial"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Update all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (key === 'conf_desc') {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update button active styles (Desktop & Mobile)
+            const enBtns = [document.getElementById('btn-lang-en'), document.getElementById('btn-lang-en-mobile')];
+            const esBtns = [document.getElementById('btn-lang-es'), document.getElementById('btn-lang-es-mobile')];
+
+            if (lang === 'en') {
+                enBtns.forEach(b => {
+                    if (!b) return;
+                    b.classList.add('bg-white', 'text-forest-900', 'shadow-sm', 'font-bold');
+                    b.classList.remove('text-slate-500', 'font-semibold');
+                });
+                esBtns.forEach(b => {
+                    if (!b) return;
+                    b.classList.remove('bg-white', 'text-forest-900', 'shadow-sm', 'font-bold');
+                    b.classList.add('text-slate-500', 'font-semibold');
+                });
+            } else {
+                esBtns.forEach(b => {
+                    if (!b) return;
+                    b.classList.add('bg-white', 'text-forest-900', 'shadow-sm', 'font-bold');
+                    b.classList.remove('text-slate-500', 'font-semibold');
+                });
+                enBtns.forEach(b => {
+                    if (!b) return;
+                    b.classList.remove('bg-white', 'text-forest-900', 'shadow-sm', 'font-bold');
+                    b.classList.add('text-slate-500', 'font-semibold');
+                });
+            }
+        }
+
+        // Preselect property type from segment CTA buttons
+        function preselectClientType(typeValue) {
+            const select = document.getElementById('property-type');
+            if (select) {
+                select.value = typeValue;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Language Toggle Listeners
+            document.getElementById('btn-lang-en').addEventListener('click', () => setLanguage('en'));
+            document.getElementById('btn-lang-es').addEventListener('click', () => setLanguage('es'));
+            document.getElementById('btn-lang-en-mobile').addEventListener('click', () => setLanguage('en'));
+            document.getElementById('btn-lang-es-mobile').addEventListener('click', () => setLanguage('es'));
+
+            // Mobile Menu Toggle
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+
+            function toggleMobileNav() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                iconMenu.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            menuToggle.addEventListener('click', toggleMobileNav);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileNav();
+                });
+            });
+
+            // Quote Estimator Form Validation & Instant Confirmation
+            const quoteForm = document.getElementById('quote-form');
+            const confirmationBox = document.getElementById('quote-confirmation');
+            const confSummary = document.getElementById('conf-summary');
+            const btnNewQuote = document.getElementById('btn-new-quote');
+
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const locInput = document.getElementById('location');
+                const nameInput = document.getElementById('full-name');
+                const emailInput = document.getElementById('email');
+
+                const errLoc = document.getElementById('err-location');
+                const errName = document.getElementById('err-name');
+                const errEmail = document.getElementById('err-email');
+
+                let valid = true;
+
+                if (locInput.value.trim().length < 2) {
+                    errLoc.classList.remove('hidden');
+                    locInput.classList.add('border-rose-500');
+                    valid = false;
+                } else {
+                    errLoc.classList.add('hidden');
+                    locInput.classList.remove('border-rose-500');
+                }
+
+                if (nameInput.value.trim().length < 2) {
+                    errName.classList.remove('hidden');
+                    nameInput.classList.add('border-rose-500');
+                    valid = false;
+                } else {
+                    errName.classList.add('hidden');
+                    nameInput.classList.remove('border-rose-500');
+                }
+
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(emailInput.value.trim())) {
+                    errEmail.classList.remove('hidden');
+                    emailInput.classList.add('border-rose-500');
+                    valid = false;
+                } else {
+                    errEmail.classList.add('hidden');
+                    emailInput.classList.remove('border-rose-500');
+                }
+
+                if (!valid) return;
+
+                // Build summary card
+                const propType = document.getElementById('property-type').selectedOptions[0].text;
+                const srvNeeded = document.getElementById('service-needed').selectedOptions[0].text;
+                const lotSize = document.getElementById('lot-size').selectedOptions[0].text;
+
+                const labels = currentLang === 'en'
+                    ? { client: 'Client', type: 'Property', service: 'Service', area: 'Location / Lot' }
+                    : { client: 'Cliente', type: 'Propiedad', service: 'Servicio', area: 'Sector / Lote' };
+
+                confSummary.innerHTML = `
+                    <div><strong>${labels.client}:</strong> ${nameInput.value.trim()} (${emailInput.value.trim()})</div>
+                    <div><strong>${labels.type}:</strong> ${propType}</div>
+                    <div><strong>${labels.service}:</strong> ${srvNeeded}</div>
+                    <div><strong>${labels.area}:</strong> ${locInput.value.trim()} — ${lotSize}</div>
+                `;
+
+                quoteForm.classList.add('hidden');
+                confirmationBox.classList.remove('hidden');
+            });
+
+            btnNewQuote.addEventListener('click', () => {
+                quoteForm.reset();
+                confirmationBox.classList.add('hidden');
+                quoteForm.classList.remove('hidden');
+            });
+
+            // Scroll Reveal Animation Observer
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
