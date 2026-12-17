@@ -1665,6 +1665,31 @@
                     document.body.removeChild(tempArea);
                 };
 
+                // Envío directo a land_solution@outlook.com vía FormSubmit en segundo plano
+                fetch('https://formsubmit.co/ajax/land_solution@outlook.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `New Quote Request - ${srvNeeded} (${locInput.value.trim()})`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        clientName: nameInput.value.trim(),
+                        clientEmail: emailInput.value.trim(),
+                        phone: phoneVal || 'Not provided',
+                        propertyType: propType,
+                        serviceNeeded: srvNeeded,
+                        location: locInput.value.trim(),
+                        lotSize: lotSize,
+                        notes: notesVal || 'None',
+                        language: currentLang.toUpperCase()
+                    })
+                }).catch((err) => {
+                    console.error('FormSubmit dispatch error:', err);
+                });
+
                 quoteForm.classList.add('hidden');
                 confirmationBox.classList.remove('hidden');
             });
